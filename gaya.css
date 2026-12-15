@@ -1,0 +1,342 @@
+/* gaya.css
+   Dirancang untuk orang tua: huruf besar, tombol besar, satu tugas per layar.
+   Semua warna ada di bagian :root supaya mudah diganti.
+   Ide tampilannya: halaman polos seperti lembar kerja, dan stabilo kuning
+   di belakang kode yang memendek sebagai penanda sisa waktu. */
+
+:root {
+  --kertas: #ffffff;
+  --tinta: #1c2433;
+  --pudar: #4d566a;
+  --garis: #d3d8e0;
+  --garis-tua: #6b7587;
+  --biru: #2147a8;
+  --biru-hover: #183680;
+  --biru-teks: #ffffff;
+  --stabilo: #ffe066;
+  --stabilo-habis: #ffb8a3;
+  --hijau: #14652b;
+  --hijau-latar: #e4f3e8;
+  --kuning-tua: #7a4b00;
+  --kuning-latar: #fff3cf;
+  --merah: #a3190f;
+  --merah-latar: #fdeceb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --kertas: #15181d;
+    --tinta: #eef0f4;
+    --pudar: #aab2c0;
+    --garis: #2e3541;
+    --garis-tua: #6b7587;
+    --biru: #8fb3ff;
+    --biru-hover: #b3cbff;
+    --biru-teks: #101722;
+    --stabilo: #6e5c00;
+    --stabilo-habis: #8a3d22;
+    --hijau: #7ddc9f;
+    --hijau-latar: #14281c;
+    --kuning-tua: #ffd27a;
+    --kuning-latar: #2d2410;
+    --merah: #ff9d96;
+    --merah-latar: #2e1816;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+* { box-sizing: border-box; }
+
+/* Atribut hidden harus menang atas display dari kelas mana pun. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--kertas);
+  color: var(--tinta);
+  font-family: 'Atkinson Hyperlegible', Verdana, Tahoma, Arial, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+main {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 4rem;
+}
+
+/* Jarak antar isi layar diatur di satu tempat saja. */
+.layar > * { margin: 0 0 1.1rem; }
+
+h1 {
+  font-size: clamp(1.75rem, 7vw, 2.25rem);
+  line-height: 1.2;
+  margin-top: .4rem;
+}
+
+p { max-width: 34rem; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--garis);
+  margin: 1.8rem 0;
+}
+
+:focus-visible {
+  outline: .25rem solid var(--biru);
+  outline-offset: .15rem;
+}
+
+
+/* ---------- Tombol ---------- */
+
+.tombol {
+  display: block;
+  width: 100%;
+  min-height: 4.25rem;
+  padding: .8rem 1.1rem;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.35rem;
+  text-align: left;
+  color: var(--biru);
+  background: var(--kertas);
+  border: .2rem solid var(--biru);
+  border-radius: .5rem;
+  cursor: pointer;
+}
+.tombol:hover { background: var(--kuning-latar); }
+.tombol.utama { color: var(--biru-teks); background: var(--biru); }
+.tombol.utama:hover { background: var(--biru-hover); border-color: var(--biru-hover); }
+/* Dua selektor tambahan supaya tombol mati tetap tampak mati walau kursor di atasnya. */
+.tombol:disabled, .tombol.utama:disabled, .tombol:disabled:hover, .tombol.utama:disabled:hover {
+  color: var(--pudar);
+  border-color: var(--garis-tua);
+  background: var(--garis);
+  cursor: not-allowed;
+}
+
+/* Tombol yang dipakai peneliti: lebih kecil, tidak penuh lebar. */
+.tombol.kecil {
+  display: inline-block;
+  width: auto;
+  min-height: 3.25rem;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+/* Dua tombol besar di beranda, masing-masing dengan keterangan singkat. */
+.pilihan { display: grid; gap: 1rem; }
+.pilih { min-height: 6.5rem; }
+.pilih .judul { display: block; font-size: 1.6rem; line-height: 1.25; }
+.pilih .ket { display: block; margin-top: .25rem; font-size: 1.15rem; font-weight: 400; }
+
+.menu { display: grid; gap: .8rem; }
+.menu .tombol { min-height: 3.75rem; font-size: 1.25rem; }
+
+.kembali {
+  display: inline-block;
+  min-height: 3.25rem;
+  margin: 0 0 .4rem -.25rem;
+  padding: .4rem .5rem;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--biru);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.kembali:hover { text-decoration: underline; }
+
+.tautan-bawah { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 2rem; }
+.tautan {
+  min-height: 3.25rem;
+  padding: .4rem 0;
+  font: inherit;
+  font-size: 1.15rem;
+  color: var(--biru);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.aksi { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+
+
+/* ---------- Isian ---------- */
+
+label { display: block; font-weight: 700; margin-bottom: .35rem; }
+.label-besar { font-size: 1.3rem; margin-top: 1.4rem; }
+
+.isian {
+  display: block;
+  width: 100%;
+  padding: .5rem .9rem;
+  font: inherit;
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: var(--tinta);
+  background: var(--kertas);
+  border: .2rem solid var(--garis-tua);
+  border-radius: .5rem;
+}
+.isian:disabled { background: var(--garis); color: var(--pudar); }
+
+.isian-kecil, select {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: .4rem .7rem;
+  font: inherit;
+  font-size: 1.15rem;
+  color: var(--tinta);
+  background: var(--kertas);
+  border: .15rem solid var(--garis-tua);
+  border-radius: .5rem;
+}
+.sandi { font-family: Consolas, 'Courier New', monospace; letter-spacing: .04em; }
+
+.centang { display: flex; align-items: center; gap: .8rem; font-size: 1.2rem; }
+.centang input { width: 1.6rem; height: 1.6rem; accent-color: var(--biru); }
+
+.pengaturan { display: grid; gap: .3rem; }
+.pengaturan label { margin-top: 1rem; }
+
+.baris-isian { margin-bottom: .8rem; }
+.baris-isian label { font-weight: 400; font-size: 1rem; margin-bottom: .2rem; }
+
+
+/* ---------- Kode yang dibacakan ---------- */
+
+/* Stabilo kuning di belakang kode. Lebarnya (--sisa) diatur dari app.js dan
+   memendek seiring waktu. Saat sisa 5 detik terakhir warnanya jadi merah muda. */
+.kode {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  margin: .6rem 0 .4rem;
+  padding: .05em .15em;
+  font-size: clamp(3.4rem, 17vw, 6rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+}
+.kode::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--sisa, 100%);
+  background: var(--stabilo);
+  border-radius: .12em;
+  z-index: -1;
+  transition: width .25s linear, background-color .4s;
+}
+.kode.hampir-habis::before { background: var(--stabilo-habis); }
+/* Cara tulis yang panjang (satu per satu) dikecilkan supaya tidak terpotong. */
+.kode.panjang { font-size: clamp(2.3rem, 10.5vw, 4rem); }
+
+.sisa { font-size: 1.4rem; }
+.sisa strong { font-size: 1.8rem; }
+
+
+/* ---------- Hasil pemeriksaan ---------- */
+
+.hasil {
+  padding: 1rem 1.2rem;
+  border-left: .5rem solid var(--garis-tua);
+  background: var(--garis);
+}
+.hasil p { margin: 0; }
+.hasil-judul { font-size: 2.1rem; font-weight: 700; line-height: 1.2; margin-bottom: .4rem !important; }
+.hasil.cocok { border-color: var(--hijau); background: var(--hijau-latar); }
+.hasil.cocok .hasil-judul { color: var(--hijau); }
+.hasil.peringatan { border-color: var(--kuning-tua); background: var(--kuning-latar); }
+.hasil.peringatan .hasil-judul { color: var(--kuning-tua); }
+.hasil.gagal { border-color: var(--merah); background: var(--merah-latar); }
+.hasil.gagal .hasil-judul { color: var(--merah); }
+
+.ingat { color: var(--pudar); font-size: 1.1rem; margin-top: 1.4rem; }
+.status { color: var(--pudar); font-size: 1.1rem; }
+.kecil { color: var(--pudar); font-size: 1rem; }
+.galat { color: var(--merah); font-weight: 700; min-height: 1.5rem; }
+
+
+/* ---------- Kotak peneliti di layar periksa ---------- */
+
+.strip {
+  padding: .9rem 1rem 1rem;
+  border: .15rem dashed var(--garis-tua);
+  border-radius: .5rem;
+}
+.strip-judul { margin: 0 0 .6rem; font-weight: 700; font-size: 1rem; color: var(--pudar); }
+.stopwatch { font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+
+/* ---------- Layar peneliti ---------- */
+
+details.lipat { margin-top: 1.6rem; }
+details.lipat summary { cursor: pointer; font-size: 1.1rem; min-height: 2.5rem; color: var(--pudar); }
+details.lipat label { margin-top: 1rem; }
+
+.ukuran { margin: 0 0 1.2rem; }
+.ukuran > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .65rem 0;
+  border-bottom: 1px solid var(--garis);
+  font-size: 1.1rem;
+}
+.ukuran dt { color: var(--pudar); }
+.ukuran dd { margin: 0; text-align: right; font-weight: 700; }
+
+.gulir { overflow-x: auto; }
+.gulir table.lebar { min-width: 34rem; }
+table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+th, td { padding: .55rem .6rem .55rem 0; text-align: left; border-bottom: 1px solid var(--garis); vertical-align: top; }
+th { border-bottom: 2px solid var(--garis-tua); font-size: .95rem; }
+
+.area-salin {
+  width: 100%;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: .9rem;
+  color: var(--tinta);
+  background: var(--kertas);
+  border: .15rem solid var(--garis-tua);
+  border-radius: .5rem;
+  padding: .6rem;
+}
+
+/* ---------- Tekanan waktu (kotak desakan di layar periksa) ---------- */
+
+.desak {
+  padding: .9rem 1.1rem;
+  border-left: .5rem solid var(--merah);
+  background: var(--merah-latar);
+}
+.desak p { margin: 0; }
+.desak-pesan { font-size: 1.5rem; font-weight: 700; line-height: 1.3; color: var(--merah); }
+.desak-waktu { margin-top: .4rem !important; font-size: 1.3rem; }
+.desak-waktu strong { font-size: 1.9rem; font-variant-numeric: tabular-nums; }
+
+/* Temuan utama di atas tabel peneliti */
+.sorot {
+  padding: .8rem 1rem;
+  border-left: .4rem solid var(--biru);
+  background: var(--kuning-latar);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+@media (min-width: 40rem) {
+  body { font-size: 1.3rem; }
+  .pilihan { gap: 1.2rem; }
+}
